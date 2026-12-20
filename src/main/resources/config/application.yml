@@ -1,0 +1,41 @@
+# Shared production settings. Spring Boot reads classpath:/config/application.yml after classpath:/application.yml,
+# so these apply to every environment unless a profile overrides them.
+server:
+  shutdown: graceful            # finish in-flight requests before the pod stops
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  kafka:
+    template:
+      observation-enabled: true # trace context travels in Kafka headers, so one trace spans producer and consumer
+    listener:
+      observation-enabled: true
+
+logging:
+  structured:
+    format:
+      console: ecs              # JSON logs (Elastic Common Schema) with trace and span ids
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never

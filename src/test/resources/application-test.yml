@@ -1,0 +1,20 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+  datasource:
+    url: jdbc:h2:mem:ledger;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+ledger:
+  accrual-cron: "-"
+  hold-expiry-ms: 3600000
+  outbox-poll-ms: 3600000
+management:
+  tracing:
+    sampling:
+      probability: 0.0
+logging:
+  structured:
+    format:
+      console: ""

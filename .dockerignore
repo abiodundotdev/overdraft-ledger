@@ -1,0 +1,7 @@
+build/
+.gradle/
+.git/
+.github/
+.idea/
+*.md
+deploy/
